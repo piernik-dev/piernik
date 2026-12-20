@@ -1,12 +1,12 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import qa
 import re
 import numpy
 
-have_use = re.compile("^\s{1,12}use\s")
-remove_warn = re.compile('''(?!.*QA_WARN .+)''', re.VERBOSE)
-unwanted = re.compile("(\s|&|\n)", re.VERBOSE)
+have_use = re.compile(r"^\s{1,12}use\s")
+remove_warn = re.compile(r'''(?!.*QA_WARN .+)''', re.VERBOSE)
+unwanted = re.compile(r"(\s|&|\n)", re.VERBOSE)
 
 
 def do_magic(files, options):
@@ -15,23 +15,24 @@ def do_magic(files, options):
     temp = []
     for f in files[2:]:
         lines = open(f, 'r').readlines()
-        temp = qa2.remove_amp(filter(remove_warn.match, lines), True)
+        temp = qa.remove_amp(filter(remove_warn.match, lines), True)
         uses = [f for f in filter(have_use.search, temp) if (
-            re.match("\s{0,9}use " + name, f))]
+            re.match(r"\s{0,9}use " + name + r"\b", f))]
         for f in uses:
-            glob.extend(f.split("only: ")[1].strip().split(','))
+            if "only: " in f:
+                glob.extend(f.split("only: ")[1].strip().split(','))
     return numpy.unique([unwanted.sub('', f) for f in glob])
 
 
 def pretty_format(list, col):
-    print "   public :: &"
+    print("   public :: &")
     str = "        & "
     for item in list:
         if (len(str) + len(item) + 2 > int(col)):
-            print str + "&"
+            print(str + "&")
             str = "        & "
         str = str + item + ", "
-    print str.rstrip(", ")
+    print(str.rstrip(", "))
 
 
 if __name__ == "__main__":
@@ -48,7 +49,7 @@ if __name__ == "__main__":
                       action="store_true", dest="force",
                       help="commit despite errors (It will be logged)")
     (options, args) = parser.parse_args()
-    if len(args) < 1:
+    if len(args) < 2:
         parser.error("incorrect number of arguments")
     tab = do_magic(args, options)
     pretty_format(tab, args[1])

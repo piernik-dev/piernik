@@ -58,13 +58,12 @@ When you move/rename modules, update the corresponding file in the same commit.
 - Generated artefacts (`obj*/`, `runs/`, `*.png`, `tmp*.f90`) should not be committed.
 
 ## Known technical debt (details in the per-directory files)
-- Python 2 scripts that no longer run (`python/{plot,drive_via_spawn,repo_crawler}.py`, `bin/{generate_public,validate,resdiff}`, ...) and are not covered by CI.
+- Python scripts are not compiled by CI, so they can rot silently (`problems/{otvortex,sedov,tearing}/piernik_problem.py` are still Python 2, see B1 in [doc/BACKLOG.md](doc/BACKLOG.md)).
 - Compiler configs are copy-pasted (`default.in` = `h5pfc_gnu.in`), several are personal/historic (`toy`, `gnu47`, `lothlorien`, `varken*`).
 - `bin/bash_completion.sh` duplicates the `setup` option list; `bin/regenerate_golds.sh` has private absolute paths.
 - Directory split in `src/` (see "Proposed cleanups" in [src/AGENTS.md](src/AGENTS.md)).
 - Some tests/documentation assume Linux paths (`/usr/include`, Fedora module dirs); macOS (Homebrew in `/opt/homebrew`) needs care.
-- Root-level files: `ChangeLog` frozen in 2011 (SVN era), `NEWS` only points to a wiki, `README` is a stub; `make_test.py` is an
-  orphaned Python 2 script not referenced by Makefile/CI (delete or port); `piernik.doxy` is a 2.5 k-line default dump.
+- Root-level files: `ChangeLog` frozen in 2011 (SVN era), `NEWS` only points to a wiki, `README` is a stub; `piernik.doxy` is a 2.5 k-line default dump.
 - `Makefile` is large and contains test logic (inline shell, hard-coded expected numbers) – candidates for moving into `bin/`/`jenkins/` scripts.
   Its header still advertises `pep8` as obsolete; `ALLOBJ = $(wildcard obj*)` and the `*:` catch-all rule make stray `obj*` dirs affect `make clean`/`all`.
 - `problems/` and `doc/`: see [problems/AGENTS.md](problems/AGENTS.md) and [doc/AGENTS.md](doc/AGENTS.md) (old yt scripts, stale docs, inconsistent names).

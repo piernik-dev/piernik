@@ -12,7 +12,6 @@ the second part (`The setup script`) describes `./setup`.
 | `output_upgrade.py`, `add_tracer_to_restart.py` | upgrade restart files / add a tracer field | old, py3 syntax |
 | `extract_problempar.py` | extract `problem.par` from `.h5` | duplicates `bin/extract_problem_par.*` |
 | `colored_io.py`, `h5diff.py`, `yt_ray.py`, `maclaurin.py` | small helpers; `maclaurin.py` is **used by `make Maclaurin`** (its header claims I/O v1.x – verify/update the header) | `maclaurin.py` active, others old |
-| `plot.py`, `drive_via_spawn.py`, `repo_crawler.py` | **python2 only** (`print` statements; `repo_crawler` needs `pysvn` and a private svn server) | dead, removal candidates |
 
 `python3 -m py_compile <file>` shows which scripts are not python3-clean.
 
