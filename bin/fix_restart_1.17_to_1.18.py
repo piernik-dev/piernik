@@ -1,14 +1,14 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 import h5py as h5
 
 
 for f in sys.argv[1:]:
-    h5f = h5.File(f)
+    h5f = h5.File(f, "r+")
     try:
-        print("Piernik Version %f" % (h5f.attrs['piernik']))
-    except:
+        print("Piernik Version %f" % (h5f.attrs['piernik'][0]))
+    except KeyError:
         h5f.close()
         print("%s is not piernik restart!!!" % (f))
         sys.exit()

@@ -10,7 +10,7 @@ Legend – blast radius: **none** (docs/ignored files), **local** (one script/to
 ## A. Easy, no or local side effects (good first tasks, also for AI-assisted newcomers)
 | # | Task | Radius | Notes |
 |---|------|--------|-------|
-| A1 | Remove or port orphaned/Python 2 scripts: `make_test.py`, `python/{plot,drive_via_spawn,repo_crawler}.py`, `bin/{generate_public.py,validate.py,resdiff,fix_restart_1.17_to_1.18.py}` | local | check with `grep -r <name>` first; `repo_crawler` needs private SVN |
+| A1 | Remove or port orphaned/Python 2 scripts: `make_test.py`, `python/{plot,drive_via_spawn,repo_crawler}.py`, `bin/{generate_public.py,validate.py,resdiff,fix_restart_1.17_to_1.18.py}` | local | **done**: removed `make_test.py`, `python/{plot,drive_via_spawn,repo_crawler}.py`, `bin/validate.py`; ported `bin/{generate_public.py,resdiff,fix_restart_1.17_to_1.18.py}` to python3 |
 | A2 | Add `python3 -m py_compile` of all tracked scripts to `make QA` (guard against silent rot) | local (QA) | do after A1, otherwise QA fails |
 | A3 | Unify shebangs to `#!/usr/bin/env python3` | local | macOS has no `python` |
 | A4 | Fix `Makefile` header (still mentions `pep8` as "obsoleted"), update `PROJECT_NUMBER` in `piernik.doxy` | none | |
