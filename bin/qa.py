@@ -83,7 +83,7 @@ b = bcolors()
 def remove_binaries(files):
     list = []
     for file in files:
-        checkFile = sp.Popen('file -bi ' + file, stdout=sp.PIPE, shell=True,
+        checkFile = sp.Popen('file -b --mime-type ' + file, stdout=sp.PIPE, shell=True,
                              executable="/bin/bash")
         if not checkFile.communicate()[0].startswith(b'text'):
             print(b.WARNING + "QA:  " + b.ENDC + file + " is not a text file. I will not test it.")
